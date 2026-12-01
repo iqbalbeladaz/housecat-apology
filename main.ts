@@ -42,9 +42,12 @@ const length = [...TEXT].length;
 if (length < 1 || length > 200 || TEXT.trim().length === 0) {
   throw new Error(`entry text is ${length} characters, outside 1–200`);
 }
-// An apology is one sentence on one line: no line breaks, and it must end
-// with sentence-ending punctuation.
-if (/[\r\n]/.test(TEXT) || !/[.!?]$/.test(TEXT)) {
+// An apology is one sentence on one line: no line breaks, it must end
+// with sentence-ending punctuation, and it must contain exactly one
+// sentence terminator — a second ".", "!" or "?" would make it two
+// sentences and fail the judge's first criterion.
+const terminators = TEXT.match(/[.!?]/g) ?? [];
+if (/[\r\n]/.test(TEXT) || !/[.!?]$/.test(TEXT) || terminators.length !== 1) {
   throw new Error("entry text is not a single sentence on one line");
 }
 
